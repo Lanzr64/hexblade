@@ -1,0 +1,10 @@
+{
+  "type": "hexblade:media_alchemy",
+  "ingredients": [
+    { "item": "minecraft:cooked_porkchop", "count": 6 },
+    { "item": "minecraft:nether_wart_block" },
+    { "item": "minecraft:netherrack", "count": 2 }
+  ],
+  "dust": 40,
+  "result": { "entity": "minecraft:hoglin" }
+}

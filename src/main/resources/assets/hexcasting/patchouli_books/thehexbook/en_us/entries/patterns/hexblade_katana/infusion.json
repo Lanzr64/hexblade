@@ -1,0 +1,44 @@
+{
+  "name": "hexblade.entry.katana_infusion",
+  "icon": "minecraft:enchanted_book",
+  "category": "hexcasting:patterns/hexblade_katana",
+  "sortnum": 0,
+  "advancement": "hexcasting:root",
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "hexcasting:manual_pattern",
+      "op_id": "hexblade:infuse_scabbard",
+      "anchor": "scabbard",
+      "patterns": [
+        {
+          "startdir": "SOUTH_WEST",
+          "signature": "wwedwwwdded"
+        }
+      ],
+      "input": "list, entity",
+      "output": "",
+      "text": "hexblade.page.infuse_scabbard"
+    },
+    {
+      "type": "hexcasting:pattern",
+      "op_id": "hexblade:infuse_blade",
+      "anchor": "blade",
+      "input": "list, entity",
+      "output": "",
+      "text": "hexblade.page.infuse_blade"
+    },
+    {
+      "type": "hexcasting:pattern",
+      "op_id": "hexblade:infuse_soul",
+      "anchor": "soul",
+      "input": "list, entity",
+      "output": "",
+      "text": "hexblade.page.infuse_soul"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "hexblade.page.infusion_notes"
+    }
+  ]
+}

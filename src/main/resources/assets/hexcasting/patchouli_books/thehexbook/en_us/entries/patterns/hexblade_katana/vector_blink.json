@@ -1,0 +1,18 @@
+{
+  "name": "hexcasting.action.hexblade:vector_blink",
+  "icon": "minecraft:ender_pearl",
+  "category": "hexcasting:patterns/hexblade_katana",
+  "sortnum": 4,
+  "advancement": "hexcasting:root",
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "hexcasting:pattern",
+      "op_id": "hexblade:vector_blink",
+      "anchor": "vector_blink",
+      "input": "vector",
+      "output": "",
+      "text": "hexblade.page.vector_blink"
+    }
+  ]
+}

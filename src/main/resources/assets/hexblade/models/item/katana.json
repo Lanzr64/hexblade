@@ -1,0 +1,17 @@
+{
+  "parent": "hexblade:item/katana_display",
+  "loader": "forge:composite",
+  "textures": {
+    "particle": "minecraft:block/obsidian"
+  },
+  "children": {
+    "blade": { "parent": "hexblade:item/katana_blade" },
+    "scabbard": { "parent": "hexblade:item/katana_scabbard" }
+  },
+  "overrides": [
+    {
+      "predicate": { "hexblade:drawn": 1.0 },
+      "model": "hexblade:item/katana_drawn"
+    }
+  ]
+}

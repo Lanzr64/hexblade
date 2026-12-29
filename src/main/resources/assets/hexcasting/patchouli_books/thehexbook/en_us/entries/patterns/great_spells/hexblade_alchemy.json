@@ -1,0 +1,99 @@
+{
+  "name": "hexcasting.action.hexblade:media_alchemy",
+  "category": "hexcasting:patterns/great_spells",
+  "icon": "hexcasting:charged_amethyst",
+  "advancement": "hexcasting:root",
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "hexcasting:pattern",
+      "op_id": "hexblade:media_alchemy",
+      "anchor": "media_alchemy",
+      "input": "list, entity, vector",
+      "output": "",
+      "text": "hexblade.page.media_alchemy"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "hexblade.page.media_alchemy.cost"
+    },
+    {
+      "type": "hexcasting:hexblade_alchemy",
+      "anchor": "katana",
+      "recipe": "hexblade:media_alchemy/katana",
+      "text": "hexblade.page.media_alchemy.katana"
+    },
+    {
+      "type": "hexcasting:hexblade_alchemy",
+      "anchor": "cursebound_blade",
+      "recipe": "hexblade:media_alchemy/cursebound_blade",
+      "text": "hexblade.page.media_alchemy.cursebound_blade"
+    },
+    {
+      "type": "hexcasting:hexblade_alchemy",
+      "anchor": "pythagorean_blade",
+      "recipe": "hexblade:media_alchemy/pythagorean_blade",
+      "text": "hexblade.page.media_alchemy.pythagorean_blade"
+    },
+    {
+      "type": "hexcasting:hexblade_alchemy",
+      "anchor": "allay",
+      "recipe": "hexblade:media_alchemy/allay",
+      "text": "hexblade.page.media_alchemy.allay"
+    },
+    {
+      "type": "hexcasting:hexblade_alchemy",
+      "anchor": "quenched_allay",
+      "recipe": "hexblade:media_alchemy/quenched_allay",
+      "text": "hexblade.page.media_alchemy.quenched_allay"
+    },
+    {
+      "type": "hexcasting:hexblade_alchemy",
+      "anchor": "iron_golem",
+      "recipe": "hexblade:media_alchemy/iron_golem",
+      "text": "hexblade.page.media_alchemy.iron_golem"
+    },
+    {
+      "type": "hexcasting:hexblade_alchemy",
+      "anchor": "hoglin",
+      "recipe": "hexblade:media_alchemy/hoglin",
+      "text": "hexblade.page.media_alchemy.hoglin"
+    },
+    {
+      "type": "hexcasting:hexblade_alchemy",
+      "anchor": "ghast",
+      "recipe": "hexblade:media_alchemy/ghast",
+      "text": "hexblade.page.media_alchemy.ghast"
+    },
+    {
+      "type": "hexcasting:hexblade_alchemy",
+      "anchor": "villager",
+      "recipe": "hexblade:media_alchemy/villager",
+      "text": "hexblade.page.media_alchemy.villager"
+    },
+    {
+      "type": "hexcasting:hexblade_alchemy",
+      "anchor": "pig",
+      "recipe": "hexblade:media_alchemy/pig",
+      "text": "hexblade.page.media_alchemy.pig"
+    },
+    {
+      "type": "hexcasting:hexblade_alchemy",
+      "anchor": "cow",
+      "recipe": "hexblade:media_alchemy/cow",
+      "text": "hexblade.page.media_alchemy.cow"
+    },
+    {
+      "type": "hexcasting:hexblade_alchemy",
+      "anchor": "sheep",
+      "recipe": "hexblade:media_alchemy/sheep",
+      "text": "hexblade.page.media_alchemy.sheep"
+    },
+    {
+      "type": "hexcasting:hexblade_alchemy",
+      "anchor": "chicken",
+      "recipe": "hexblade:media_alchemy/chicken",
+      "text": "hexblade.page.media_alchemy.chicken"
+    }
+  ]
+}

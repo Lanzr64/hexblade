@@ -1,0 +1,7 @@
+{
+  "name": "hexblade.category.katana",
+  "icon": "hexblade:katana",
+  "description": "hexblade.category.katana.desc",
+  "parent": "hexcasting:patterns",
+  "sortnum": 2
+}

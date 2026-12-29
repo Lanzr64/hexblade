@@ -1,0 +1,44 @@
+newmtl metal
+Kd 0.78 0.92 0.94
+Ka 0 0 0
+map_Kd minecraft:block/iron_block
+
+newmtl edge
+Kd 1 1 1
+Ka 0.24 0.24 0.24
+map_Kd minecraft:block/quartz_block_side
+
+newmtl ivory
+Kd 0.51 0.92 0.82
+Ka 0 0 0
+map_Kd minecraft:block/white_wool
+
+newmtl grip
+Kd 0.055 0.135 0.18
+Ka 0 0 0
+map_Kd minecraft:block/quartz_block_side
+
+newmtl trim
+Kd 0.05 0.76 0.64
+Ka 0 0 0
+map_Kd minecraft:block/quartz_block_side
+
+newmtl crystal
+Kd 0.46 1 0.88
+Ka 0.32 0.32 0.32
+map_Kd minecraft:block/quartz_block_side
+
+newmtl spine
+Kd 0.32 0.57 0.64
+Ka 0 0 0
+map_Kd minecraft:block/iron_block
+
+newmtl gold
+Kd 1 0.81 0.48
+Ka 0.14 0.12 0.08
+map_Kd minecraft:block/quartz_block_side
+
+newmtl jade
+Kd 0.025 0.37 0.36
+Ka 0 0 0
+map_Kd minecraft:block/quartz_block_side

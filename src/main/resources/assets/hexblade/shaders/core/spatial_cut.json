@@ -1,0 +1,13 @@
+{
+  "vertex": "hexblade:spatial_cut",
+  "fragment": "hexblade:spatial_cut",
+  "attributes": ["Position"],
+  "samplers": [{"name": "Sampler0"}, {"name": "Sampler1"}],
+  "uniforms": [
+    {"name": "Frame", "type": "float", "count": 4, "values": [0]},
+    {"name": "Pigments", "type": "float", "count": 120, "values": [0]},
+    {"name": "DepthProjection", "type": "float", "count": 2, "values": [0]},
+    {"name": "Cuts", "type": "float", "count": 280, "values": [0]},
+    {"name": "Strengths", "type": "float", "count": 40, "values": [0]}
+  ]
+}

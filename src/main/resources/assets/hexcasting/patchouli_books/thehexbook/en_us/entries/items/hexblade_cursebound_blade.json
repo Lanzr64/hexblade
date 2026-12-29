@@ -1,0 +1,18 @@
+{
+  "name": "item.hexblade.cursebound_blade",
+  "category": "hexcasting:patterns/hexblade_katana",
+  "sortnum": -2,
+  "icon": "hexblade:cursebound_blade",
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "hexblade:cursebound_blade",
+      "text": "hexblade.page.cursebound_blade"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "hexblade.page.cursebound_blade.spells"
+    }
+  ]
+}

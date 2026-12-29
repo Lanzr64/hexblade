@@ -1,0 +1,12 @@
+{
+  "type": "hexblade:media_alchemy",
+  "ingredients": [
+    { "item": "hexcasting:artifact" },
+    { "item": "hexcasting:artifact" },
+    { "item": "minecraft:crying_obsidian", "count": 2 },
+    { "item": "minecraft:redstone_block", "count": 2 },
+    { "item": "minecraft:netherite_ingot" }
+  ],
+  "dust": 100,
+  "result": { "item": "hexblade:cursebound_blade" }
+}

@@ -1,0 +1,17 @@
+{
+  "parent": "hexblade:item/katana_display",
+  "loader": "forge:obj",
+  "model": "hexblade:models/item/cursebound_blade.obj",
+  "automatic_culling": false,
+  "emissive_ambient": true,
+  "textures": {
+    "particle": "minecraft:block/blackstone"
+  },
+  "display": {
+    "gui": {
+      "rotation": [18, 17, -47.7],
+      "translation": [-2.78, -3.95, 0],
+      "scale": [2.02, 0.64, 0.97]
+    }
+  }
+}

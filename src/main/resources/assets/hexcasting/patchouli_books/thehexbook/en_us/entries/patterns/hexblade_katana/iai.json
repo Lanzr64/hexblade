@@ -1,0 +1,22 @@
+{
+  "name": "hexcasting.action.hexblade:iai",
+  "icon": "minecraft:iron_sword",
+  "category": "hexcasting:patterns/hexblade_katana",
+  "sortnum": 2,
+  "advancement": "hexcasting:root",
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "hexcasting:pattern",
+      "op_id": "hexblade:iai",
+      "anchor": "iai",
+      "input": "vector, vector",
+      "output": "",
+      "text": "hexblade.page.iai"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "hexblade.page.cleave_example"
+    }
+  ]
+}

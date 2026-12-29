@@ -1,0 +1,9 @@
+{
+  "parent": "hexblade:item/katana_display",
+  "loader": "forge:obj",
+  "model": "hexblade:models/item/katana_blade.obj",
+  "automatic_culling": false,
+  "textures": {
+    "particle": "minecraft:block/iron_block"
+  }
+}

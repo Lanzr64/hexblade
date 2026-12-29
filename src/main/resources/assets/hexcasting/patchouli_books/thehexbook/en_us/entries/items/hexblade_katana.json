@@ -1,0 +1,18 @@
+{
+  "name": "item.hexblade.katana",
+  "category": "hexcasting:patterns/hexblade_katana",
+  "sortnum": -3,
+  "icon": "hexblade:katana",
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "hexblade:katana",
+      "text": "hexblade.page.katana"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "hexblade.page.katana.spells"
+    }
+  ]
+}

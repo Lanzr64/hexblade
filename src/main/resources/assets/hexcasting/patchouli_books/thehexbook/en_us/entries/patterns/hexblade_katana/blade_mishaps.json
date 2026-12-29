@@ -1,0 +1,20 @@
+{
+  "name": "hexblade.entry.blade_mishaps",
+  "icon": "minecraft:redstone_torch",
+  "category": "hexcasting:patterns/hexblade_katana",
+  "sortnum": 7,
+  "advancement": "hexcasting:root",
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "hexblade.page.blade_mishaps.casting.title",
+      "text": "hexblade.page.blade_mishaps.casting"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "hexblade.page.blade_mishaps.disarm.title",
+      "text": "hexblade.page.blade_mishaps.disarm"
+    }
+  ]
+}

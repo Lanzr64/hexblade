@@ -1,0 +1,26 @@
+{
+  "processor": "com.lanzr.hexblade.client.patchouli.MediaAlchemyProcessor",
+  "components": [
+    { "type": "patchouli:header", "text": "#header", "x": -1, "y": -1 },
+    {
+      "type": "patchouli:custom",
+      "class": "com.lanzr.hexblade.client.patchouli.MediaAlchemyComponent",
+      "guard": "#available#",
+      "inputs": "#inputs",
+      "entity": "#entity",
+      "dust": "#dust",
+      "x": 0,
+      "y": 15
+    },
+    {
+      "type": "patchouli:item",
+      "guard": "#has_item#",
+      "item": "#result",
+      "x": 87,
+      "y": 34,
+      "framed": true,
+      "link_recipe": true
+    },
+    { "type": "patchouli:text", "text": "#text", "y": 91 }
+  ]
+}

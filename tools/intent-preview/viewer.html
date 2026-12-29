@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>刃意化身 · 模型预览</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--light:#8df5ec;--edge:#28394c}
+body{margin:0;background:#080e18;color:#deebf6;font:14px "Microsoft YaHei",sans-serif;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+header,footer,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{padding:16px 4vw;background:#0d1522;justify-content:space-between}
+header{border-bottom:1px solid var(--edge)}
+footer{border-top:1px solid var(--edge)}
+h1{font-size:19px;letter-spacing:3px;margin:0;font-weight:600}
+.mark{color:var(--light);font-size:24px}
+button{color:#b0c1d5;background:none;border:1px solid transparent;font:inherit;border-radius:6px;padding:7px 13px;cursor:pointer}
+button:hover{color:white;background:#1a293d}
+button.active{background:#12333c;color:var(--light);border-color:#27585d}
+nav{gap:4px}
+main{position:relative;background:radial-gradient(ellipse at 50% 40%,#142b3c,#070d17 74%);overflow:hidden}
+canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+small{color:#94a9c2;font-size:12px}
+#tips,#eyeTips{position:absolute;left:4vw;bottom:15px;pointer-events:none}
+#play{border-color:var(--edge);min-width:68px}
+#timeline{flex:1;min-width:220px;max-width:490px}
+input{accent-color:var(--light);cursor:pointer;min-width:75px;flex:1}
+output{color:#a6bad2;font:13px monospace;min-width:46px}
+@media(max-width:740px){header,footer{padding:9px 12px;gap:6px;justify-content:center}button{padding:6px 9px}#tips,header small{display:none}#timeline{flex-basis:100%}}
+</style>
+<header>
+<div class="row"><span class="mark">⬡</span><h1>刃意化身</h1><small>模型预览</small></div>
+<nav id="angles" aria-label="观察角度">
+<button data-key="front">正面</button><button data-key="side">侧面</button><button data-key="back">背面</button><button data-key="overhead">俯视</button>
+<button data-key="head">面甲</button><button data-key="blade">刀尖</button><button data-key="eye">第一人称</button>
+</nav>
+</header>
+<main><canvas aria-label="三维刃意化身"></canvas>
+<small id="eyeTips" hidden>第一人称特效　·　中央十字为准星</small>
+<small id="tips">拖动旋转　·　滚轮缩放　·　Shift 拖动平移　·　双击复位</small></main>
+<footer>
+<nav id="motions" aria-label="化身动作">
+<button class="active" data-key="idle">待机</button><button data-key="BURST">解放</button><button data-key="SWEEP">横斩</button><button data-key="DRAW">拔刀</button>
+<button data-key="SHEATHE">收刀</button><button data-key="SEAL">放印</button>
+</nav>
+<div class="row" id="timeline" style="visibility:hidden"><button id="play">播放</button>
+<input aria-label="动作进度" id="time" type="range" min="0" max="1" value="0"><output>0%</output></div>
+</footer>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), canvas=$('canvas'), ctx=canvas.getContext('2d');
+const bytes=Uint8Array.from(atob('__MESH__'), c=>c.charCodeAt(0));
+const data=new DataView(bytes.buffer);
+let offset=0;
+function frame(){
+  const n=data.getUint32(offset); offset+=4;
+  const start=offset; offset+=n*28;
+  return {start,n};
+}
+const clips={idle:[frame()]};
+while(offset<data.byteLength){
+  const n=data.getUint16(offset); offset+=2;
+  const name=String.fromCharCode(...bytes.subarray(offset,offset+n)); offset+=n;
+  const ticks=bytes[offset++];
+  clips[name]=Array.from({length:1+3*ticks},frame);
+}
+const views={
+  front:[0,0,-.34,-.65,.24],side:[90,0,-.24,-.82,.25],back:[180,0,-.32,-.7,.25],
+  head:[0,0,.66,-.5,.9],blade:[0,-.55,-.27,-1.87,.5],overhead:[0,0,0,-1.16,.155]
+};
+let yaw,pitch,ox,oy,oz,scale,dx,dy,drag;
+let motion="idle",eye=false,clip=clips.idle, playing=false, startTime=0;
+const time=$('#time'), play=$('#play'), colors=new Map();
+function select(nav,key){
+  for(const button of document.querySelectorAll(nav+' button'))button.classList.toggle('active',button.dataset.key===key);
+}
+function viewpoint(key){
+  eye=key==='eye';
+  if(eye && motion==='idle')return action('SWEEP');
+  clip=clips[(eye?'FP_':'')+motion];
+  $('#tips').hidden=eye;
+  if(eye && motion==='SHEATHE' && Number(time.value)>time.max*.7)time.value=Math.round(time.max*.4);
+  $('#eyeTips').hidden=!eye;
+  [yaw,ox,oy,oz,scale]=views[eye?'front':key];
+  yaw*=Math.PI/180; pitch=dx=dy=0;
+  if(key==='overhead')pitch=84*Math.PI/180;
+  if(eye){ox=oy=oz=0}
+  else if(clip.length>1&&['front','back','side'].includes(key)){scale=.145;oy=0}
+  select('#angles',key);
+  draw();
+}
+function draw(){
+  const {start,n}=clip[Number(time.value)];
+  const w=canvas.width,h=canvas.height,zoom=Math.min(w/1.26,h)*scale;
+  const cs=Math.cos(yaw),sn=Math.sin(yaw),cy=Math.cos(pitch),sy=Math.sin(pitch);
+  const quads=[];
+  for(let i=0;i<n;i++){
+    let pos=start+28*i,depth=0;
+    const points=[];
+    for(let v=0;v<4;v++,pos+=6){
+      const x=data.getInt16(pos)/4096-ox,y=data.getInt16(pos+2)/4096-oy,z=data.getInt16(pos+4)/4096-oz;
+      const d=x*sn+z*cs,dist=d*cy-y*sy, k=eye?h/(-1.4*z):zoom/(1+dist/8);
+      points.push(w*(.5+dx)+(x*cs-z*sn)*k,h*(.5+dy)-(y*cy+d*sy)*k);
+      depth+=eye?-dist:dist;
+    }
+    const color=data.getUint32(pos);
+    if(!colors.has(color)) colors.set(color,'#'+color.toString(16).padStart(8,'0'));
+    quads.push({points,depth,color});
+  }
+  ctx.clearRect(0,0,w,h);
+  quads.sort((a,b)=>b.depth-a.depth);
+  for(const {points:p,color} of quads){
+    ctx.fillStyle=colors.get(color);
+    ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(p[2],p[3]);ctx.lineTo(p[4],p[5]);ctx.lineTo(p[6],p[7]);
+    ctx.closePath();ctx.fill();
+  }
+  if(eye){
+    ctx.fillStyle='#fff9';
+    ctx.fillRect(w/2-7,h/2-1,14,2);
+    ctx.fillRect(w/2-1,h/2-7,2,14);
+  }
+  $('output').textContent=Math.round(100*time.value/time.max)+'%';
+}
+function pause(){playing=false;play.textContent='播放'}
+function action(key){
+  pause(); motion=key; clip=clips[key]; select('#motions',key);
+  $('#timeline').style.visibility=key==='idle'?'hidden':'visible';
+  time.max=Math.max(1,clip.length-1);
+  const frame={idle:0,BURST:.40,SWEEP:.57,DRAW:.68,SHEATHE:eye ? .40 : .85,SEAL:.74};
+  time.value=Math.round(time.max*frame[key]);
+  viewpoint(eye&&key!=='idle'?'eye':'front');
+}
+$('#angles').onclick=e=>{if(e.target.dataset.key)viewpoint(e.target.dataset.key)};
+$('#motions').onclick=e=>{if(e.target.dataset.key)action(e.target.dataset.key)};
+time.oninput=()=>{pause();draw()};
+function animate(now){
+  if(!playing)return;
+  // Slow motion for inspecting short gestures.
+  time.value=Math.floor(Math.max(0,now-startTime)*.02)%clip.length;
+  draw();requestAnimationFrame(animate);
+}
+play.onclick=()=>{
+  if(playing){pause();return}
+  playing=true;play.textContent='暂停';startTime=performance.now()-Number(time.value)*50;
+  requestAnimationFrame(animate);
+};
+canvas.onpointerdown=e=>{if(eye)return;canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
+canvas.onpointermove=e=>{
+  if(!drag)return;
+  const x=e.clientX-drag[0],y=e.clientY-drag[1];drag=[e.clientX,e.clientY];
+  if(e.shiftKey){dx+=x/canvas.clientWidth;dy+=y/canvas.clientHeight}
+  else {yaw+=x*.009;pitch=Math.max(-1.5,Math.min(1.5,pitch-y*.009))}
+  select('#angles',null);draw();
+};
+canvas.onlostpointercapture=()=>drag=null;
+canvas.onwheel=e=>{e.preventDefault();if(eye)return;scale=Math.min(3,Math.max(.07,scale*Math.exp(-e.deltaY*.001)));draw()};
+canvas.ondblclick=()=>viewpoint('front');
+function resize(){
+  const ratio=Math.min(2,window.devicePixelRatio||1);
+  canvas.width=canvas.clientWidth*ratio;canvas.height=canvas.clientHeight*ratio;draw();
+}
+if(location.hash==='#burst')action('BURST');else viewpoint('front');
+resize();new ResizeObserver(resize).observe($('main'));
+</script>
+</html>

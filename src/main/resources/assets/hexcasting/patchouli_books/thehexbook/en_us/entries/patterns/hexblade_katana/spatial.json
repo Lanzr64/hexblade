@@ -1,0 +1,39 @@
+{
+  "name": "hexblade.entry.katana_spatial",
+  "icon": "minecraft:end_crystal",
+  "category": "hexcasting:patterns/hexblade_katana",
+  "sortnum": 1,
+  "advancement": "hexcasting:root",
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "hexcasting:pattern",
+      "op_id": "hexblade:spatial_blade",
+      "anchor": "spatial_blade",
+      "input": "vector, vector",
+      "output": "",
+      "text": "hexblade.page.spatial_blade"
+    },
+    {
+      "type": "hexcasting:pattern",
+      "op_id": "hexblade:spatial_iai",
+      "anchor": "spatial_iai",
+      "input": "",
+      "output": "",
+      "text": "hexblade.page.spatial_iai"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "hexblade.page.spatial_damage"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "hexblade.page.spatial_experiment"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "hexblade.page.spatial_hint.title",
+      "text": "hexblade.page.spatial_hint"
+    }
+  ]
+}

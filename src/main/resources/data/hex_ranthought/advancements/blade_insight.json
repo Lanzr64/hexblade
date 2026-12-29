@@ -1,0 +1,15 @@
+{
+  "parent": "hexcasting:root",
+  "display": {
+    "icon": { "item": "hexblade:katana" },
+    "title": { "translate": "advancement.hexblade.blade_insight" },
+    "description": { "translate": "advancement.hexblade.blade_insight.desc" },
+    "frame": "challenge",
+    "hidden": true,
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "single_cut": { "trigger": "minecraft:impossible" }
+  }
+}

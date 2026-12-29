@@ -1,0 +1,10 @@
+{
+  "type": "hexblade:media_alchemy",
+  "ingredients": [
+    { "item": "minecraft:chicken", "count": 6 },
+    { "item": "minecraft:hay_block" },
+    { "item": "minecraft:stick", "count": 2 }
+  ],
+  "dust": 20,
+  "result": { "entity": "minecraft:chicken" }
+}

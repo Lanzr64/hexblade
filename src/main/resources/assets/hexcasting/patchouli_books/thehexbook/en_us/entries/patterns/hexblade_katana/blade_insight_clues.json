@@ -1,0 +1,20 @@
+{
+  "name": "hexblade.entry.blade_insight_clues",
+  "icon": "minecraft:bell",
+  "category": "hexcasting:patterns/hexblade_katana",
+  "sortnum": 9,
+  "advancement": "hexcasting:root",
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "hexblade.page.blade_insight_clues.first.title",
+      "text": "hexblade.page.blade_insight_clues.first"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "hexblade.page.blade_insight_clues.second.title",
+      "text": "hexblade.page.blade_insight_clues.second"
+    }
+  ]
+}

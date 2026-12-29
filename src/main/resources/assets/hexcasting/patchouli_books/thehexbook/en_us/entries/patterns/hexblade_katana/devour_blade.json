@@ -1,0 +1,18 @@
+{
+  "name": "hexcasting.action.hexblade:devour_blade",
+  "icon": "minecraft:diamond_axe",
+  "category": "hexcasting:patterns/hexblade_katana",
+  "sortnum": 5,
+  "advancement": "hexcasting:root",
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "hexcasting:pattern",
+      "op_id": "hexblade:devour_blade",
+      "anchor": "devour_blade",
+      "input": "entity",
+      "output": "",
+      "text": "hexblade.page.devour_blade"
+    }
+  ]
+}

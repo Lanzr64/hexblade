@@ -1,0 +1,52 @@
+{
+  "name": "advancement.hexblade.blade_insight",
+  "icon": "hexblade:katana",
+  "category": "hexcasting:patterns/hexblade_katana",
+  "sortnum": 10,
+  "advancement": "hex_ranthought:blade_insight",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "hexblade.page.blade_insight"
+    },
+    {
+      "type": "hexcasting:hexblade_intent"
+    },
+    {
+      "type": "hexcasting:pattern",
+      "op_id": "hexblade:release_intent",
+      "anchor": "release_intent",
+      "input": "",
+      "output": "",
+      "text": "hexblade.page.release_intent"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "hexblade.page.intent_echo"
+    },
+    {
+      "type": "hexcasting:pattern",
+      "op_id": "hexblade:still_intent",
+      "anchor": "still_intent",
+      "input": "",
+      "output": "",
+      "text": "hexblade.page.still_intent"
+    },
+    {
+      "type": "hexcasting:pattern",
+      "op_id": "hexblade:read_intent",
+      "anchor": "read_intent",
+      "input": "",
+      "output": "number",
+      "text": "hexblade.page.read_intent"
+    },
+    {
+      "type": "hexcasting:pattern",
+      "op_id": "hexblade:introspect_intent",
+      "anchor": "introspect_intent",
+      "input": "",
+      "output": "bool",
+      "text": "hexblade.page.introspect_intent"
+    }
+  ]
+}

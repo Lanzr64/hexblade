@@ -1,0 +1,21 @@
+{
+  "parent": "hexblade:item/katana_display",
+  "loader": "forge:obj",
+  "model": "hexblade:models/item/pythagorean_blade.obj",
+  "automatic_culling": false,
+  "display": {
+    "firstperson_righthand": {
+      "scale": [0.68, 0.68, 0.68],
+      "rotation": [0, -80, -20],
+      "translation": [-0.4, 1.7, -0.5]
+    },
+    "firstperson_lefthand": {
+      "scale": [0.68, 0.68, 0.68],
+      "rotation": [0, 80, 20],
+      "translation": [-0.4, 1.7, -0.5]
+    }
+  },
+  "textures": {
+    "particle": "minecraft:block/prismarine_bricks"
+  }
+}

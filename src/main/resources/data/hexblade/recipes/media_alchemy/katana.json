@@ -1,0 +1,13 @@
+{
+  "type": "hexblade:media_alchemy",
+  "ingredients": [
+    { "item": "hexcasting:artifact" },
+    { "item": "hexcasting:artifact" },
+    { "item": "hexcasting:artifact" },
+    { "item": "minecraft:quartz_block", "count": 2 },
+    { "item": "minecraft:amethyst_shard", "count": 2 },
+    { "item": "minecraft:netherite_ingot" }
+  ],
+  "dust": 100,
+  "result": { "item": "hexblade:katana" }
+}

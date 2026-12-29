@@ -1,0 +1,9 @@
+{
+  "type": "hexblade:media_alchemy",
+  "ingredients": [
+    { "item": "hexcasting:quenched_allay_shard", "count": 5 },
+    { "item": "minecraft:amethyst_block" }
+  ],
+  "dust": 10,
+  "result": { "item": "hexcasting:quenched_allay" }
+}

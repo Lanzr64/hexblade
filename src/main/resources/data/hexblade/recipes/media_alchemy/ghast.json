@@ -1,0 +1,10 @@
+{
+  "type": "hexblade:media_alchemy",
+  "ingredients": [
+    { "item": "minecraft:white_wool", "count": 16 },
+    { "item": "minecraft:crying_obsidian", "count": 2 },
+    { "item": "minecraft:quartz_block", "count": 4 }
+  ],
+  "dust": 10,
+  "result": { "entity": "minecraft:ghast" }
+}

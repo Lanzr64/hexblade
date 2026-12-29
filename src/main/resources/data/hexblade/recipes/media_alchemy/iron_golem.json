@@ -1,0 +1,8 @@
+{
+  "type": "hexblade:media_alchemy",
+  "ingredients": [
+    { "item": "minecraft:iron_block", "count": 5 }
+  ],
+  "dust": 20,
+  "result": { "entity": "minecraft:iron_golem" }
+}

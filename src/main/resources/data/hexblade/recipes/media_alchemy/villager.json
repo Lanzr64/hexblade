@@ -1,0 +1,10 @@
+{
+  "type": "hexblade:media_alchemy",
+  "ingredients": [
+    { "item": "minecraft:dirt", "count": 4 },
+    { "item": "minecraft:carved_pumpkin" },
+    { "item": "minecraft:potato" }
+  ],
+  "dust": 20,
+  "result": { "entity": "minecraft:villager" }
+}
